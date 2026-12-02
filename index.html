@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rosie Wellness Spa — Online Reservation | Da Nang</title>
+  <meta name="description" content="Reserve your private spa ritual at Rosie Wellness Spa (01 An Thuong 4, Da Nang, steps from My Khe Beach). Multi-service online booking in VND—no credit card or deposit required." />
+  <link rel="canonical" href="https://hvslot.github.io/rosie-wellness-spa-booking/" />
+  <style>
+    :root {
+      --bg-cream: #FCF9F2;
+      --card-white: #FFFFFF;
+      --soft-yellow: #FFF8E1;
+      --green-primary: #2E7D32;
+      --green-dark: #1B5E20;
+      --green-light: #E8F5E9;
+      --brown-dark: #3E2723;
+      --brown-muted: #6D4C41;
+      --gold-accent: #D4A017;
+      --border-sand: #E6DEC8;
+      --shadow-sm: 0 4px 14px rgba(62, 39, 35, 0.06);
+      --shadow-md: 0 10px 28px rgba(62, 39, 35, 0.10);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--brown-dark);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    /* Top Header & Language Switcher */
+    header {
+      background: linear-gradient(135deg, var(--soft-yellow) 0%, #FFFDF7 100%);
+      border-bottom: 2px solid var(--border-sand);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      color: var(--green-primary);
+      letter-spacing: 0.3px;
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--brown-muted);
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-white);
+      border: 1.5px solid var(--green-primary);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+    .lang-box label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green-primary);
+    }
+    .lang-box select {
+      border: none;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      cursor: pointer;
+      outline: none;
+    }
+    .mobile-cart-btn {
+      display: none;
+      background: var(--green-primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Policy Banner */
+    .policy-bar {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+    .policy-card {
+      background: var(--soft-yellow);
+      border: 1px solid var(--gold-accent);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .policy-item strong { color: var(--green-dark); }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Category Filter Pills */
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-btn {
+      background: var(--card-white);
+      border: 1px solid var(--border-sand);
+      color: var(--brown-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--green-primary);
+      color: #fff;
+      border-color: var(--green-primary);
+    }
+
+    /* Service Cards */
+    .service-group-title {
+      font-size: 1.12rem;
+      color: var(--green-dark);
+      margin: 20px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold-accent);
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .service-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+    .service-card.in-cart {
+      border: 2px solid var(--green-primary);
+      background: #FAFFF9;
+    }
+    .service-info { flex: 1; }
+    .service-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .service-id {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--soft-yellow);
+      color: var(--brown-muted);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-sand);
+    }
+    .service-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .service-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--brown-muted);
+      margin-top: 4px;
+    }
+    .service-price-row {
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--green-primary);
+      font-size: 0.96rem;
+    }
+
+    /* Quantity Stepper Controls */
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-add {
+      background: var(--green-primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-add:hover { background: var(--green-dark); }
+    .stepper {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--green-primary);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .stepper button {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: none;
+      width: 32px;
+      height: 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stepper span {
+      min-width: 30px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Cart & Booking Form Sidebar */
+    .booking-panel {
+      background: var(--card-white);
+      border: 1.5px solid var(--border-sand);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 86px;
+    }
+    .panel-title {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-list {
+      max-height: 240px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border-sand);
+      border-bottom: 1px solid var(--border-sand);
+      padding: 10px 0;
+      margin-bottom: 12px;
+    }
+    .cart-empty {
+      text-align: center;
+      color: var(--brown-muted);
+      font-size: 0.88rem;
+      padding: 18px 8px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-sand);
+      font-size: 0.86rem;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item-title { font-weight: 600; }
+    .cart-item-sub { font-size: 0.78rem; color: var(--brown-muted); }
+    .cart-totals {
+      background: var(--soft-yellow);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .total-row.grand {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--gold-accent);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    /* Form Fields */
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--brown-dark);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-sand);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #FFFDF9;
+      color: var(--brown-dark);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green-primary);
+      background: #fff;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--green-primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: var(--green-dark); }
+    .submit-btn:disabled {
+      background: #9E9E9E;
+      cursor: not-allowed;
+    }
+
+    /* Confirmation Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      border-top: 6px solid var(--green-primary);
+      box-shadow: var(--shadow-md);
+    }
+    .modal-card h3 { color: var(--green-dark); margin-bottom: 8px; }
+    .modal-summary {
+      background: var(--soft-yellow);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      white-space: pre-line;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .modal-actions a, .modal-actions button {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-wa { background: #25D366; color: #fff; border: none; }
+    .btn-close { background: var(--border-sand); color: var(--brown-dark); border: none; }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+      .booking-panel { position: static; }
+      .mobile-cart-btn { display: inline-block; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1 data-i18n="brandTitle">Rosie Wellness Spa</h1>
+        <p data-i18n="brandSubtitle">01 An Thuong 4, Da Nang (Steps from My Khe Beach) • Open 9:00 AM – 2:00 AM</p>
+      </div>
+      <div class="header-controls">
+        <div class="lang-box">
+          <label for="langSelect" data-i18n="langLabel">Language:</label>
+          <select id="langSelect" aria-label="Language">
+            <option value="en" selected>🇬🇧 English (Primary)</option>
+            <option value="vi">🇻🇳 Tiếng Việt (Academic)</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="zh">🇨🇳 中文</option>
+          </select>
+        </div>
+        <button type="button" class="mobile-cart-btn" onclick="document.getElementById('bookingSection').scrollIntoView({behavior:'smooth'})">
+          🛒 <span id="mobileCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="policy-bar">
+    <div class="policy-card">
+      <div class="policy-item" data-i18n="policyTime"><strong>⏰ Arrival (GMT+7):</strong> Please arrive 10–15 mins early for welcome herbal tea.</div>
+      <div class="policy-item" data-i18n="policyPrice"><strong>💎 Flexible Care:</strong> Prices in VND/guest; services can be adjusted upon arrival.</div>
+      <div class="policy-item" data-i18n="policyPay"><strong>✨ No Deposit:</strong> No credit card or login required for groups under 5 guests.</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Left Column: Full 27-Service Menu -->
+    <section>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div id="menuContainer"></div>
+    </section>
+
+    <!-- Right Column: Multi-Service Cart & Booking Form -->
+    <aside class="booking-panel" id="bookingSection">
+      <div class="panel-title">
+        <span data-i18n="cartTitle">Your Wellness Cart</span>
+        <span id="cartBadge" style="font-size:0.85rem;color:var(--brown-muted);">0 items</span>
+      </div>
+
+      <div class="cart-list" id="cartList">
+        <div class="cart-empty" data-i18n="cartEmpty">Select one or more treatments from the menu and set guest quantities.</div>
+      </div>
+
+      <div class="cart-totals">
+        <div class="total-row">
+          <span data-i18n="totalGuestsLabel">Total Guests / Sessions:</span>
+          <strong id="totalGuestsDisplay">0</strong>
+        </div>
+        <div class="total-row">
+          <span data-i18n="estDurationLabel">Session Duration (per guest):</span>
+          <strong id="totalDurationDisplay">0 mins</strong>
+        </div>
+        <div class="total-row grand">
+          <span data-i18n="totalAmountLabel">Estimated Total (VND):</span>
+          <span id="totalPriceDisplay">0 ₫</span>
+        </div>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="guestName" data-i18n="nameLabel">Full Name *</label>
+          <input type="text" id="guestName" required placeholder="e.g., Sophia Nguyen" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="guestEmail" data-i18n="emailLabel">Email Address *</label>
+            <input type="email" id="guestEmail" required placeholder="guest@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="guestPhone" data-i18n="phoneLabel">Phone / WhatsApp / Zalo *</label>
+            <input type="tel" id="guestPhone" required placeholder="+84 826 66 22 33" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="arrivalDate" data-i18n="dateLabel">Arrival Date *</label>
+            <input type="date" id="arrivalDate" required />
+          </div>
+          <div class="form-group">
+            <label for="arrivalTime" data-i18n="timeLabel">Arrival Time (GMT+7) *</label>
+            <input type="time" id="arrivalTime" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="therapistPref" data-i18n="therapistLabel">Therapist Preference</label>
+          <select id="therapistPref">
+            <option value="No preference" data-i18n="therapistAny">No preference (Fastest availability)</option>
+            <option value="Female therapist" data-i18n="therapistFemale">Female therapist</option>
+            <option value="Male therapist" data-i18n="therapistMale">Male therapist</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="specialRequests" data-i18n="specialReqLabel">Special Requests (Optional)</label>
+          <textarea id="specialRequests" rows="3" data-i18n-placeholder="specialReqPlaceholder" placeholder="Pressure preference (gentle/medium/firm), private couple room, sensitive skin/allergies, pregnancy, or specific focus areas..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn" data-i18n="submitBtn">Confirm Reservation (No Deposit)</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card">
+      <h3 data-i18n="modalTitle">✅ Reservation Received!</h3>
+      <p style="font-size:0.9rem;color:var(--brown-muted);" data-i18n="modalSubtitle">Thank you for choosing Rosie Wellness Spa. Your booking details are saved.</p>
+      <div class="modal-summary" id="modalSummaryText"></div>
+      <div class="modal-actions">
+        <a id="whatsappConfirmLink" class="btn-wa" target="_blank" rel="noopener">WhatsApp Concierge</a>
+        <button type="button" class="btn-close" onclick="closeModal()" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GOOGLE APPS SCRIPT WEB APP URL (Paste your deployed Web App URL below)
+    // =========================================================================
+    const GOOGLE_SHEETS_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    // =========================================================================
+    // 2. COMPLETE 27-SERVICE CATALOG (Synced with Google Sheets Services Menu)
+    // =========================================================================
+    const SERVICES_DATA = [
+      // Spa Packages
+      {
+        id: "SRV-01", categoryKey: "catPackages", duration: 180, price: 1250000, badge: "Best Seller",
+        name: {
+          en: "Rosie Premium Package (180')",
+          vi: "Gói Trị Liệu Toàn Diện Rosie Premium (180')",
+          ko: "로지 프리미엄 패키지 (180분)",
+          ja: "ロージー・プレミアムパッケージ (180分)",
+          zh: "Rosie 尊享全套水疗护理 (180分钟)"
+        },
+        desc: {
+          en: "Head-to-toe ritual: warm coconut oil scalp massage, scalp exfoliation & shampoo (40'), deep-cleansing facial & mask (30'), all-natural body scrub (50'), and soothing full-body massage (60').",
+          vi: "Liệu trình phục hồi toàn diện từ đầu đến chân: trị liệu da đầu bằng dầu dừa ấm, tẩy tế bào chết & gội đầu thảo dược (40'), chăm sóc làm sạch sâu & đắp mặt nạ (30'), tẩy tế bào chết toàn thân nguyên liệu tự nhiên (50') và mát-xa thư giãn toàn thân (60').",
+          ko: "머리부터 발끝까지 케어: 따뜻한 코코넛 오일 두피 마사지 및 샴푸(40분), 딥클렌징 페이셜(30분), 천연 바디 스크럽(50분), 전신 릴렉싱 마사지(60분).",
+          ja: "頭から足先までのトータルケア：温ココナッツオイル頭皮マッサージ＆シャンプー(40分)、ディープクレンジングフェイシャル(30分)、天然ボディスクラブ(50分)、全身マッサージ(60分)。",
+          zh: "从头到脚全方位仪式：温热椰子油头皮护理与草本洗发(40分钟)、深层洁面护肤(30分钟)、纯天然全身磨砂(50分钟)及舒缓全身按摩(60分钟)。"
+        }
+      },
+      {
+        id: "SRV-02", categoryKey: "catPackages", duration: 150, price: 990000, badge: "Popular",
+        name: {
+          en: "Pampering Package - Option 1 (150')",
+          vi: "Gói Chăm Sóc Nâng Niu - Lựa Chọn 1 (150')",
+          ko: "팸퍼링 패키지 - 옵션 1 (150분)",
+          ja: "パンパリング・パッケージ - オプション1 (150分)",
+          zh: "宠爱水疗套餐 - 方案一 (150分钟)"
+        },
+        desc: {
+          en: "Head spa with warm coconut oil, scalp exfoliation, shampoo & facial care (75') paired with a full-body pampering massage (75').",
+          vi: "Liệu trình gội đầu dưỡng sinh dầu dừa ấm, tẩy tế bào chết da đầu & chăm sóc da mặt (75') kết hợp mát-xa trị liệu toàn thân (75').",
+          ko: "따뜻한 코코넛 오일 헤드 스파, 두피 각질 제거, 샴푸 및 페이셜 케어(75분) + 전신 팸퍼링 마사지(75분).",
+          ja: "温ココナッツオイルヘッドスパ・頭皮ケア＆フェイシャル(75分)＋全身パンパリングマッサージ(75分)。",
+          zh: "温热椰子油头部水疗、头皮去角质及面部护理(75分钟)搭配全身舒缓按摩(75分钟)。"
+        }
+      },
+      {
+        id: "SRV-03", categoryKey: "catPackages", duration: 150, price: 990000, badge: "Popular",
+        name: {
+          en: "Pampering Package - Option 2 (150')",
+          vi: "Gói Chăm Sóc Nâng Niu - Lựa Chọn 2 (150')",
+          ko: "팸퍼링 패키지 - 옵션 2 (150분)",
+          ja: "パンパリング・パッケージ - オプション2 (150分)",
+          zh: "宠爱水疗套餐 - 方案二 (150分钟)"
+        },
+        desc: {
+          en: "All-natural body scrub & hydrating body lotion (50') paired with an extended full-body pampering massage (100').",
+          vi: "Tẩy tế bào chết toàn thân bằng nguyên liệu tự nhiên & dưỡng ẩm chuyên sâu (50') kết hợp mát-xa trị liệu toàn thân mở rộng (100').",
+          ko: "천연 바디 스크럽 및 보습 바디 로션 케어(50분) + 집중 전신 팸퍼링 마사지(100분).",
+          ja: "天然成分ボディスクラブ＆保湿ケア(50分)＋ロング全身パンパリングマッサージ(100分)。",
+          zh: "纯天然全身磨砂与保湿乳液护理(50分钟)搭配加长版全身深度按摩(100分钟)。"
+        }
+      },
+
+      // Body Therapy
+      {
+        id: "SRV-04", categoryKey: "catBody", duration: 60, price: 490000, badge: "Signature",
+        name: {
+          en: "Hot Stone Massage (60')",
+          vi: "Mát-xa Đá Nóng Trị Liệu (60')",
+          ko: "핫스톤 마사지 (60분)",
+          ja: "ホットストーンマッサージ (60分)",
+          zh: "热石能量按摩 (60分钟)"
+        },
+        desc: {
+          en: "Smooth heated volcanic stones warm muscles, boost circulation, and melt tension with pure essential oils.",
+          vi: "Đá núi lửa giữ nhiệt kết hợp tinh dầu thiên nhiên giúp làm ấm cơ bắp, thúc đẩy tuần hoàn máu và giải tỏa căng thẳng.",
+          ko: "따뜻한 화산석과 천연 에센셜 오일로 근육을 이완시키고 혈액순환을 촉진하는 테라피.",
+          ja: "温めた火山石と天然エッセンシャルオイルで筋肉をほぐし、血行を促進します。",
+          zh: "温热火山石结合纯天然精油，温暖深层肌肉、促进血液循环并释放压力。"
+        }
+      },
+      {
+        id: "SRV-05", categoryKey: "catBody", duration: 90, price: 670000, badge: "Most Booked",
+        name: {
+          en: "Hot Stone Massage (90')",
+          vi: "Mát-xa Đá Nóng Trị Liệu (90')",
+          ko: "핫스톤 마사지 (90분)",
+          ja: "ホットストーンマッサージ (90分)",
+          zh: "热石能量按摩 (90分钟)"
+        },
+        desc: {
+          en: "Extended heated volcanic stone massage targeting deep muscle knots and stress relief.",
+          vi: "Liệu trình đá nóng núi lửa chuyên sâu kéo dài giúp giải phóng các nút thắt cơ bắp và phục hồi năng lượng.",
+          ko: "깊은 근육 뭉침과 피로를 집중적으로 풀어주는 90분 핫스톤 테라피.",
+          ja: "深部の筋肉の凝りをじっくり解きほぐす90分のホットストーンセラピー。",
+          zh: "90分钟加长版火山热石护理，深层舒缓肌肉结节与旅途疲劳。"
+        }
+      },
+      {
+        id: "SRV-06", categoryKey: "catBody", duration: 120, price: 850000, badge: "",
+        name: {
+          en: "Hot Stone Massage (120')",
+          vi: "Mát-xa Đá Nóng Trị Liệu (120')",
+          ko: "핫스톤 마사지 (120분)",
+          ja: "ホットストーンマッサージ (120分)",
+          zh: "热石能量按摩 (120分钟)"
+        },
+        desc: {
+          en: "Two-hour volcanic stone and essential oil immersion for complete physical recovery.",
+          vi: "Hai giờ trị liệu toàn thân với đá nóng núi lửa và tinh dầu nguyên chất giúp phục hồi thể chất hoàn hảo.",
+          ko: "완벽한 신체 회복을 위한 2시간 화산석 및 아로마 오일 집중 케어.",
+          ja: "全身の完全な回復を促す2時間の火山石＆アロマオイル集中トリートメント。",
+          zh: "两小时火山热石与纯精油沉浸式疗愈，实现全身深度恢复。"
+        }
+      },
+      {
+        id: "SRV-07", categoryKey: "catBody", duration: 60, price: 470000, badge: "",
+        name: {
+          en: "Aroma Massage (60')",
+          vi: "Mát-xa Tinh Dầu Thảo Mộc (60')",
+          ko: "아로마 마사지 (60분)",
+          ja: "アロママッサージ (60分)",
+          zh: "草本芳香精油按摩 (60分钟)"
+        },
+        desc: {
+          en: "Gentle, fluid massage with pure botanical essential oils and herbal compresses to ease stress.",
+          vi: "Kỹ thuật xoa bóp uyển chuyển kết hợp tinh dầu thực vật nguyên chất và túi chườm thảo dược giúp thư giãn sâu.",
+          ko: "순수 식물성 에센셜 오일과 허브 온찜질로 스트레스를 완화하는 부드러운 전신 마사지.",
+          ja: "純植物性エッセンシャルオイルとハーブボールで優しく心身を癒やすマッサージ。",
+          zh: "运用纯植物精油与草本热敷包进行柔和流畅按摩，舒缓身心压力。"
+        }
+      },
+      {
+        id: "SRV-08", categoryKey: "catBody", duration: 90, price: 650000, badge: "",
+        name: {
+          en: "Aroma Massage (90')",
+          vi: "Mát-xa Tinh Dầu Thảo Mộc (90')",
+          ko: "아로마 마사지 (90분)",
+          ja: "アロママッサージ (90分)",
+          zh: "草本芳香精油按摩 (90分钟)"
+        },
+        desc: {
+          en: "Deeply calming aromatic oil massage restoring energy and full-body balance.",
+          vi: "Liệu pháp tinh dầu thơm dịu nhẹ kéo dài 90 phút giúp tái tạo năng lượng và cân bằng cơ thể.",
+          ko: "깊은 안정감과 전신 밸런스를 회복시켜 주는 90분 아로마 오일 테라피.",
+          ja: "深いリラクゼーションと全身のバランスを整える90分のアロマオイルセラピー。",
+          zh: "90分钟深度舒缓芳香精油护理，恢复活力与全身平衡。"
+        }
+      },
+      {
+        id: "SRV-09", categoryKey: "catBody", duration: 120, price: 790000, badge: "",
+        name: {
+          en: "Aroma Massage (120')",
+          vi: "Mát-xa Tinh Dầu Thảo Mộc (120')",
+          ko: "아로마 마사지 (120분)",
+          ja: "アロママッサージ (120分)",
+          zh: "草本芳香精油按摩 (120分钟)"
+        },
+        desc: {
+          en: "Two-hour botanical essential oil and herbal compress ritual for total relaxation.",
+          vi: "Hai giờ thư giãn tuyệt đối với tinh dầu thảo mộc thiên nhiên và chườm ấm huyệt đạo.",
+          ko: "완전한 휴식을 선사하는 2시간 보태니컬 아로마 오일 & 허브 온열 케어.",
+          ja: "至福のひとときを提供する2時間のボタニカルアロマ＆ハーブ温熱リチュアル。",
+          zh: "两小时植物精油与草本热敷仪式，带来彻底的身心放松。"
+        }
+      },
+      {
+        id: "SRV-10", categoryKey: "catBody", duration: 60, price: 520000, badge: "Oil-Free",
+        name: {
+          en: "Thai Massage - Oil-Free (60')",
+          vi: "Mát-xa Thái Truyền Thống - Không Dầu (60')",
+          ko: "타이 마사지 - 오일 프리 (60분)",
+          ja: "タイ古式マッサージ - オイル不使用 (60分)",
+          zh: "传统泰式无油按摩 (60分钟)"
+        },
+        desc: {
+          en: "Invigorating dry therapy combining deep acupressure and passive stretching to restore flexibility.",
+          vi: "Liệu pháp trị liệu khô kết hợp ấn huyệt chuyên sâu và kéo giãn cơ thể giúp tăng độ dẻo dai, giảm đau mỏi.",
+          ko: "오일 없이 깊은 지압과 스트레칭으로 유연성을 회복시키는 전통 타이 테라피.",
+          ja: "オイルを使わず深い指圧とストレッチで体の柔軟性を高める伝統タイ古式療法。",
+          zh: "无油干式疗法，结合深层穴位按压与被动拉伸，恢复身体柔韧性。"
+        }
+      },
+      {
+        id: "SRV-11", categoryKey: "catBody", duration: 90, price: 690000, badge: "Oil-Free",
+        name: {
+          en: "Thai Massage - Oil-Free (90')",
+          vi: "Mát-xa Thái Truyền Thống - Không Dầu (90')",
+          ko: "타이 마사지 - 오일 프리 (90분)",
+          ja: "タイ古式マッサージ - オイル不使用 (90分)",
+          zh: "传统泰式无油按摩 (90分钟)"
+        },
+        desc: {
+          en: "Full-body traditional dry stretching and pressure-point release for joint mobility.",
+          vi: "Kéo giãn toàn thân theo phương pháp Thái cổ truyền giúp giải phóng áp lực khớp và phục hồi vận động.",
+          ko: "전신 관절의 가동성을 높이고 뭉친 근육을 풀어주는 90분 정통 타이 스트레칭.",
+          ja: "全身の関節の可動域を広げ、深い凝りを解放する90分の本格タイ古式マッサージ。",
+          zh: "90分钟全身传统泰式拉伸与穴位释放，有效改善关节灵活度。"
+        }
+      },
+      {
+        id: "SRV-12", categoryKey: "catBody", duration: 60, price: 890000, badge: "Luxury",
+        name: {
+          en: "Four Hands Therapy (60')",
+          vi: "Trị Liệu Bốn Tay Đồng Điệu (60')",
+          ko: "포핸즈 테라피 (60분)",
+          ja: "フォーハンズ・セラピー (60分)",
+          zh: "四手联弹同步按摩 (60分钟)"
+        },
+        desc: {
+          en: "Two therapists working in synchronized harmony on both sides of your body simultaneously.",
+          vi: "Hai kỹ thuật viên phối hợp nhịp nhàng đồng thời trên cả hai phía cơ thể, nhân đôi hiệu quả thư giãn.",
+          ko: "두 명의 전문 테라피스트가 동시에 조화롭게 케어하는 프리미엄 4핸즈 마사지.",
+          ja: "2名のセラピストが左右対称に息を合わせて施術する贅沢なフォーハンズ療法。",
+          zh: "两位资深理疗师同步协调护理身体两侧，带来双倍舒缓体验。"
+        }
+      },
+      {
+        id: "SRV-13", categoryKey: "catBody", duration: 90, price: 1250000, badge: "Luxury",
+        name: {
+          en: "Four Hands Therapy (90')",
+          vi: "Trị Liệu Bốn Tay Đồng Điệu (90')",
+          ko: "포핸즈 테라피 (90분)",
+          ja: "フォーハンズ・セラピー (90分)",
+          zh: "四手联弹同步按摩 (90分钟)"
+        },
+        desc: {
+          en: "Synchronized dual-therapist massage delivering double the care and deep tension relief.",
+          vi: "Liệu trình 90 phút đồng điệu bởi hai chuyên viên giúp giải tỏa căng thẳng thần kinh và cơ bắp sâu sắc.",
+          ko: "두 명의 테라피스트가 선사하는 90분간의 깊은 이완과 균형 회복 테라피.",
+          ja: "2名のセラピストによる90分のシンクロ施術で、深い緊張を解きほぐします。",
+          zh: "双理疗师90分钟同步艺术护理，深度释放肌肉与神经紧张。"
+        }
+      },
+      {
+        id: "SRV-14", categoryKey: "catBody", duration: 120, price: 1590000, badge: "VIP",
+        name: {
+          en: "Four Hands Therapy (120')",
+          vi: "Trị Liệu Bốn Tay Đồng Điệu (120')",
+          ko: "포핸즈 테라피 (120분)",
+          ja: "フォーハンズ・セラピー (120分)",
+          zh: "四手联弹同步按摩 (120分钟)"
+        },
+        desc: {
+          en: "Ultimate two-hour synchronized four-hand massage ritual for profound relaxation.",
+          vi: "Trải nghiệm trị liệu VIP 120 phút với hai kỹ thuật viên đồng bộ mang lại sự tái tạo năng lượng đỉnh cao.",
+          ko: "최상의 휴식을 위한 2시간 VIP 4핸즈 시그니처 리추얼.",
+          ja: "極上のリラクゼーションを叶える2時間のVIPフォーハンズ・リチュアル。",
+          zh: "两小时尊贵VIP四手同步水疗仪式，体验极致身心焕活。"
+        }
+      },
+
+      // Focus & Add-Ons
+      {
+        id: "SRV-15", categoryKey: "catFocus", duration: 60, price: 470000, badge: "",
+        name: {
+          en: "Foot Massage with Hot Stone (60')",
+          vi: "Mát-xa Chân Kết Hợp Đá Nóng (60')",
+          ko: "핫스톤 발 마사지 (60분)",
+          ja: "ホットストーン・フットマッサージ (60分)",
+          zh: "热石足部反射按摩 (60分钟)"
+        },
+        desc: {
+          en: "Relaxing foot soak, gentle scrub, pressure-point reflexology, and heated volcanic stones.",
+          vi: "Ngâm chân thảo mộc, tẩy tế bào chết dịu nhẹ, bấm huyệt bàn chân và chườm đá nóng giúp giảm nhức mỏi.",
+          ko: "허브 족욕, 각질 케어, 발 반사구 지압 및 따뜻한 화산석 테라피.",
+          ja: "ハーブフットバス、角質ケア、足裏リフレクソロジー＆ホットストーン施術。",
+          zh: "草本足浴、温和足部磨砂、穴位反射疗法与温热火山石护理。"
+        }
+      },
+      {
+        id: "SRV-16", categoryKey: "catFocus", duration: 90, price: 620000, badge: "",
+        name: {
+          en: "Foot Massage with Hot Stone (90')",
+          vi: "Mát-xa Chân Kết Hợp Đá Nóng (90')",
+          ko: "핫스톤 발 마사지 (90분)",
+          ja: "ホットストーン・フットマッサージ (90分)",
+          zh: "热石足部反射按摩 (90分钟)"
+        },
+        desc: {
+          en: "Extended reflexology and warm stone therapy to revive tired legs and feet.",
+          vi: "Liệu trình bấm huyệt bàn chân và bắp chân kéo dài 90 phút kết hợp đá nóng phục hồi đôi chân mệt mỏi.",
+          ko: "지친 다리와 발에 활력을 불어넣는 90분 집중 발 반사요법 및 핫스톤 케어.",
+          ja: "歩き疲れた脚と足裏を徹底的にリフレッシュする90分のロングフットケア。",
+          zh: "90分钟加长版足部反射与热石护理，快速消除双腿与足部酸痛。"
+        }
+      },
+      {
+        id: "SRV-17", categoryKey: "catFocus", duration: 60, price: 470000, badge: "",
+        name: {
+          en: "Back & Shoulder Massage (60')",
+          vi: "Mát-xa Trị Liệu Lưng - Cổ - Vai - Gáy (60')",
+          ko: "등 & 어깨 집중 마사지 (60분)",
+          ja: "背中＆肩集中マッサージ (60分)",
+          zh: "背肩颈深度舒压按摩 (60分钟)"
+        },
+        desc: {
+          en: "Targeted relief for tight upper back, shoulder, neck, and head muscles.",
+          vi: "Tập trung chuyên sâu vùng lưng trên, cổ, vai gáy và đầu giúp giảm căng cứng cơ và tăng tuần hoàn máu lên não.",
+          ko: "뭉친 승모근, 어깨, 목, 뒷목 및 두피를 집중적으로 풀어주는 테라피.",
+          ja: "凝り固まった背中・肩・首・頭部をピンポイントでほぐす集中ケア。",
+          zh: "针对紧绷的上背部、肩颈及头部肌肉进行定点深层放松。"
+        }
+      },
+      {
+        id: "SRV-18", categoryKey: "catFocus", duration: 90, price: 620000, badge: "",
+        name: {
+          en: "Back & Shoulder Massage (90')",
+          vi: "Mát-xa Trị Liệu Lưng - Cổ - Vai - Gáy (90')",
+          ko: "등 & 어깨 집중 마사지 (90분)",
+          ja: "背中＆肩集中マッサージ (90分)",
+          zh: "背肩颈深度舒压按摩 (90分钟)"
+        },
+        desc: {
+          en: "Deep focus therapy dissolving posture strain and upper-body muscle knots.",
+          vi: "Trị liệu chuyên sâu 90 phút giải tỏa đau mỏi vai gáy lâu ngày và căng thẳng do ngồi làm việc hoặc bay dài.",
+          ko: "장시간 비행이나 업무로 굳어진 상체 근육을 깊이 이완시키는 90분 집중 케어.",
+          ja: "デスクワークや長距離フライトによる上半身の深い凝りを解消する90分コース。",
+          zh: "90分钟深度专注理疗，化解久坐或长途飞行导致的上半身肌肉僵硬。"
+        }
+      },
+      {
+        id: "SRV-19", categoryKey: "catFocus", duration: 60, price: 550000, badge: "",
+        name: {
+          en: "Cupping Therapy (60')",
+          vi: "Liệu Pháp Giác Hơi Kết Hợp Mát-xa (60')",
+          ko: "부항 테라피 & 마사지 (60분)",
+          ja: "カッピング療法＆マッサージ (60分)",
+          zh: "传统玻璃拔罐理疗 (60分钟)"
+        },
+        desc: {
+          en: "Traditional Oriental glass suction cupping paired with body massage to boost blood flow.",
+          vi: "Phương pháp giác hơi ống thủy tinh cổ truyền phương Đông kết hợp mát-xa lưng giúp giải cảm và lưu thông khí huyết.",
+          ko: "전통 유리 부항과 바디 마사지를 결합하여 혈액순환과 피로 회복을 돕는 테라피.",
+          ja: "東洋伝統のガラスカッピングとマッサージを組み合わせ、血行と巡りを改善します。",
+          zh: "传统东方玻璃拔罐结合身体按摩，驱寒祛湿、促进气血循环。"
+        }
+      },
+      {
+        id: "SRV-20", categoryKey: "catFocus", duration: 90, price: 690000, badge: "",
+        name: {
+          en: "Cupping Therapy (90')",
+          vi: "Liệu Pháp Giác Hơi Kết Hợp Mát-xa (90')",
+          ko: "부항 테라피 & 마사지 (90분)",
+          ja: "カッピング療法＆マッサージ (90分)",
+          zh: "传统玻璃拔罐理疗 (90分钟)"
+        },
+        desc: {
+          en: "Extended therapeutic massage and Oriental cupping to release deep muscle stagnation.",
+          vi: "Kết hợp mát-xa trị liệu toàn thân và giác hơi huyệt đạo 90 phút giúp giải phóng tắc nghẽn cơ bắp sâu.",
+          ko: "깊은 근육 정체를 해소하는 90분 전문 마사지 및 전통 부항 테라피.",
+          ja: "深い筋肉の滞りを解放する90分のセラピーマッサージ＆カッピング。",
+          zh: "90分钟加长版理疗按摩与东方拔罐，有效释放深层肌肉淤堵。"
+        }
+      },
+      {
+        id: "SRV-21", categoryKey: "catFocus", duration: 120, price: 850000, badge: "",
+        name: {
+          en: "Cupping Therapy (120')",
+          vi: "Liệu Pháp Giác Hơi Kết Hợp Mát-xa (120')",
+          ko: "부항 테라피 & 마사지 (120분)",
+          ja: "カッピング療法＆マッサージ (120分)",
+          zh: "传统玻璃拔罐理疗 (120分钟)"
+        },
+        desc: {
+          en: "Full-body massage and cupping session for comprehensive recovery.",
+          vi: "Hai giờ trị liệu kết hợp mát-xa toàn thân chuyên sâu và giác hơi giúp phục hồi thể trạng toàn diện.",
+          ko: "전신 마사지와 부항을 결합한 2시간 종합 컨디션 회복 프로그램.",
+          ja: "全身マッサージとカッピングを融合させた2時間のトータルリカバリーコース。",
+          zh: "两小时全身按摩与拔罐理疗组合，实现全方位体能恢复。"
+        }
+      },
+      {
+        id: "SRV-22", categoryKey: "catFocus", duration: 30, price: 150000, badge: "Add-On",
+        name: {
+          en: "Ear Cleaning (30')",
+          vi: "Lấy Ráy Tai Thư Giãn Truyền Thống (30')",
+          ko: "귀 청소 케어 (30분)",
+          ja: "耳かきリラクゼーション (30分)",
+          zh: "传统舒缓采耳 (30分钟)"
+        },
+        desc: {
+          en: "Gentle traditional ear hygiene treatment for total freshness and comfort.",
+          vi: "Chăm sóc vệ sinh tai nhẹ nhàng, êm ái theo kỹ thuật truyền thống mang lại cảm giác sạch thoáng dễ chịu.",
+          ko: "섬세하고 부드러운 전통 방식의 위생적인 귀 케어 서비스.",
+          ja: "繊細で優しい伝統技術による心地よいイヤーエステ・耳かきケア。",
+          zh: "温和细致的传统专业采耳护理，带来清爽舒适体验。"
+        }
+      },
+      {
+        id: "SRV-23", categoryKey: "catFocus", duration: 45, price: 300000, badge: "Grooming",
+        name: {
+          en: "Ear Cleaning, Shaving & Shampoo (45')",
+          vi: "Combo Lấy Ráy Tai - Cạo Mặt - Gội Đầu (45')",
+          ko: "귀 청소 + 페이스 쉐이빙 + 샴푸 (45분)",
+          ja: "耳かき・顔そり・シャンプーセット (45分)",
+          zh: "采耳、修面与洗发组合 (45分钟)"
+        },
+        desc: {
+          en: "Complete grooming combo including traditional ear cleaning, light facial shave, and hair wash.",
+          vi: "Gói chăm sóc gọn gàng gồm lấy ráy tai êm ái, cạo mặt sạch sáng và gội đầu thư giãn.",
+          ko: "귀 청소, 깔끔한 페이스 쉐이빙, 상쾌한 샴푸가 포함된 토탈 그루밍 패키지.",
+          ja: "耳かき、お顔そり、爽快シャンプーがセットになった身だしなみコース。",
+          zh: "一站式清爽护理组合，包含传统采耳、温和修面及舒缓洗发。"
+        }
+      },
+
+      // Beauty & Scalp
+      {
+        id: "SRV-24", categoryKey: "catBeauty", duration: 45, price: 300000, badge: "Express",
+        name: {
+          en: "Shampoo Package (45')",
+          vi: "Gội Đầu Dưỡng Sinh Chuyên Sâu (45')",
+          ko: "샴푸 패키지 (45분)",
+          ja: "ヘッドスパ＆シャンプーパッケージ (45分)",
+          zh: "草本舒缓洗发套餐 (45分钟)"
+        },
+        desc: {
+          en: "Pressure-point head massage, facial cleansing, hydrating mask, and nourishing hair wash.",
+          vi: "Mát-xa ấn huyệt vùng đầu lưu thông khí huyết, rửa mặt, đắp mặt nạ dưỡng ẩm và gội xả phục hồi tóc.",
+          ko: "두피 지압 마사지, 페이셜 클렌징, 보습 마스크 및 영양 샴푸 케어.",
+          ja: "頭皮ツボ押しマッサージ、洗顔、保湿パック、トリートメントシャンプーのセット。",
+          zh: "头部穴位按压、面部清洁、保湿面膜及滋养草本洗发护理。"
+        }
+      },
+      {
+        id: "SRV-25", categoryKey: "catBeauty", duration: 75, price: 490000, badge: "Favorite",
+        name: {
+          en: "Head-Face Spa (75')",
+          vi: "Chăm Sóc Chuyên Sâu Vùng Đầu & Mặt (75')",
+          ko: "헤드 & 페이스 스파 (75분)",
+          ja: "ヘッド＆フェイススパ (75分)",
+          zh: "头部与面部深度水疗 (75分钟)"
+        },
+        desc: {
+          en: "Warm coconut oil scalp massage, neck/shoulder release, scalp scrub, facial cleanse, mask & shampoo.",
+          vi: "Mát-xa đầu dầu dừa ấm phục hồi tóc, giải tỏa cổ vai gáy, tẩy tế bào chết da đầu, làm sạch mặt, đắp mặt nạ & gội dưỡng.",
+          ko: "따뜻한 코코넛 오일 두피 마사지, 목/어깨 이완, 두피 스케일링, 페이셜 마스크 및 샴푸.",
+          ja: "温ココナッツオイル頭皮ケア、首肩ほぐし、頭皮スクラブ、フェイシャルパック＆シャンプー。",
+          zh: "温热椰子油头皮按摩、肩颈放松、头皮去角质、洁面敷膜及草本洗发。"
+        }
+      },
+      {
+        id: "SRV-26", categoryKey: "catBeauty", duration: 60, price: 450000, badge: "",
+        name: {
+          en: "Facial Care (60')",
+          vi: "Chăm Sóc Da Mặt Chuyên Sâu 6 Bước (60')",
+          ko: "페이셜 케어 (60분)",
+          ja: "ボタニカル・フェイシャルケア (60分)",
+          zh: "六步植萃深层面部护理 (60分钟)"
+        },
+        desc: {
+          en: "6-step deep facial treatment to purify pores and restore natural glow with botanical ingredients.",
+          vi: "Liệu trình 6 bước làm sạch sâu lỗ chân lông, cấp ẩm và phục hồi làn da tươi sáng bằng tinh chất thiên nhiên.",
+          ko: "천연 식물성 성분으로 모공을 정화하고 피부 본연의 광채를 되찾아주는 6단계 페이셜 케어.",
+          ja: "天然植物成分で毛穴を浄化し、肌本来の輝きを取り戻す6ステップ・フェイシャル。",
+          zh: "六步深层面部护理，净化毛孔并以纯植物精粹焕发肌肤自然光泽。"
+        }
+      },
+      {
+        id: "SRV-27", categoryKey: "catBeauty", duration: 60, price: 490000, badge: "",
+        name: {
+          en: "Natural Body Scrub (60')",
+          vi: "Tẩy Tế Bào Chết Toàn Thân Nguyên Liệu Tự Nhiên (60')",
+          ko: "천연 바디 스크럽 (60분)",
+          ja: "ナチュラル・ボディスクラブ (60分)",
+          zh: "纯天然全身磨砂嫩肤 (60分钟)"
+        },
+        desc: {
+          en: "Gentle full-body exfoliation using 100% natural ingredients to smooth and soften skin.",
+          vi: "Loại bỏ tế bào chết dịu nhẹ toàn thân bằng nguyên liệu tự nhiên lành tính, giúp làn da mịn màng và mềm mại.",
+          ko: "100% 천연 성분으로 묵은 각질을 부드럽게 제거하여 매끄럽고 촉촉한 피부로 가꾸는 케어.",
+          ja: "100%天然成分で古い角質を優しく取り除き、なめらかで柔らかな肌へ導きます。",
+          zh: "采用100%纯天然成分温和去除全身角质，令肌肤丝滑柔嫩。"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. UI TRANSLATIONS (English Primary, Vietnamese Academic Top Option)
+    // =========================================================================
+    const UI_STRINGS = {
+      en: {
+        brandTitle: "Rosie Wellness Spa",
+        brandSubtitle: "01 An Thuong 4, Da Nang (Steps from My Khe Beach) • Open 9:00 AM – 2:00 AM",
+        langLabel: "Language:",
+        policyTime: "<strong>⏰ Arrival (GMT+7):</strong> Please arrive 10–15 mins early for welcome herbal tea.",
+        policyPrice: "<strong>💎 Flexible Care:</strong> Prices in VND/guest; services can be adjusted upon arrival.",
+        policyPay: "<strong>✨ No Deposit:</strong> No credit card or login required for groups under 5 guests.",
+        catAll: "All Services (27)",
+        catPackages: "Spa Packages",
+        catBody: "Body Therapy",
+        catFocus: "Focus & Add-Ons",
+        catBeauty: "Beauty & Scalp",
+        addBtn: "+ Add",
+        cartTitle: "Your Wellness Cart",
+        cartEmpty: "Select one or more treatments from the menu and set guest quantities.",
+        itemsCount: "{n} item(s)",
+        totalGuestsLabel: "Total Guests / Sessions:",
+        estDurationLabel: "Session Duration (per guest):",
+        totalAmountLabel: "Estimated Total (VND):",
+        nameLabel: "Full Name *",
+        emailLabel: "Email Address *",
+        phoneLabel: "Phone / WhatsApp / Zalo *",
+        dateLabel: "Arrival Date *",
+        timeLabel: "Arrival Time (GMT+7) *",
+        therapistLabel: "Therapist Preference",
+        therapistAny: "No preference (Fastest availability)",
+        therapistFemale: "Female therapist",
+        therapistMale: "Male therapist",
+        specialReqLabel: "Special Requests (Optional)",
+        specialReqPlaceholder: "Pressure preference (gentle/medium/firm), private couple room, sensitive skin/allergies, pregnancy, or specific focus areas...",
+        submitBtn: "Confirm Reservation (No Deposit)",
+        submittingBtn: "Saving Reservation...",
+        alertEmptyCart: "Please add at least one service to your cart before submitting.",
+        modalTitle: "✅ Reservation Received!",
+        modalSubtitle: "Thank you for choosing Rosie Wellness Spa. Your booking details have been recorded.",
+        closeBtn: "Close",
+        minsUnit: "mins"
+      },
+      vi: {
+        brandTitle: "Rosie Wellness Spa",
+        brandSubtitle: "01 An Thượng 4, Đà Nẵng (Gần bãi biển Mỹ Khê) • Mở cửa 9:00 – 02:00 sáng",
+        langLabel: "Ngôn ngữ:",
+        policyTime: "<strong>⏰ Giờ đến (GMT+7):</strong> Quý khách vui lòng đến sớm 10–15 phút để thưởng thức trà thảo mộc chào đón.",
+        policyPrice: "<strong>💎 Linh hoạt dịch vụ:</strong> Giá tính bằng VND/khách; có thể điều chỉnh dịch vụ khi đến spa.",
+        policyPay: "<strong>✨ Không cần đặt cọc:</strong> Không yêu cầu thẻ tín dụng hoặc đặt cọc trước cho nhóm dưới 5 khách.",
+        catAll: "Tất cả dịch vụ (27)",
+        catPackages: "Gói Trị Liệu Toàn Diện",
+        catBody: "Liệu Pháp Toàn Thân",
+        catFocus: "Trị Liệu Chuyên Sâu & Bổ Sung",
+        catBeauty: "Chăm Sóc Da Mặt & Tóc",
+        addBtn: "+ Chọn",
+        cartTitle: "Giỏ Dịch Vụ Đặt Hẹn",
+        cartEmpty: "Vui lòng chọn một hoặc nhiều dịch vụ từ danh mục và điều chỉnh số lượng khách.",
+        itemsCount: "{n} dịch vụ",
+        totalGuestsLabel: "Tổng số khách / lượt trị liệu:",
+        estDurationLabel: "Thời lượng liệu trình:",
+        totalAmountLabel: "Tổng chi phí dự kiến (VND):",
+        nameLabel: "Họ và Tên Quý Khách *",
+        emailLabel: "Địa chỉ Email *",
+        phoneLabel: "Số điện thoại / WhatsApp / Zalo *",
+        dateLabel: "Ngày đến (GMT+7) *",
+        timeLabel: "Giờ hẹn đến (GMT+7) *",
+        therapistLabel: "Yêu cầu Kỹ thuật viên",
+        therapistAny: "Không yêu cầu (Sắp xếp phòng nhanh nhất)",
+        therapistFemale: "Kỹ thuật viên Nữ",
+        therapistMale: "Kỹ thuật viên Nam",
+        specialReqLabel: "Yêu cầu đặc biệt (Tùy chọn)",
+        specialReqPlaceholder: "Mức độ lực ấn (nhẹ / vừa / mạnh), phòng riêng cho cặp đôi, da nhạy cảm / dị ứng, phụ nữ mang thai hoặc vùng cơ cần tập trung...",
+        submitBtn: "Xác Nhận Đặt Lịch (Không Cần Đặt Cọc)",
+        submittingBtn: "Đang gửi thông tin đặt lịch...",
+        alertEmptyCart: "Vui lòng chọn ít nhất một dịch vụ vào giỏ hàng trước khi xác nhận đặt lịch.",
+        modalTitle: "✅ Đã Ghi Nhận Đặt Lịch!",
+        modalSubtitle: "Trân trọng cảm ơn Quý khách đã lựa chọn Rosie Wellness Spa. Thông tin đặt hẹn đã được lưu.",
+        closeBtn: "Đóng",
+        minsUnit: "phút"
+      },
+      ko: {
+        brandTitle: "Rosie Wellness Spa",
+        brandSubtitle: "다낭 안트엉 4길 01번지 (미케비치 도보 3분) • 영업시간 09:00 – 02:00",
+        langLabel: "언어:",
+        policyTime: "<strong>⏰ 도착 안내 (GMT+7):</strong> 웰컴 허브티를 위해 예약 10~15분 전 도착을 권장합니다.",
+        policyPrice: "<strong>💎 유연한 변경:</strong> 1인당 VND 요금이며, 도착 후 프로그램 변경이 가능합니다.",
+        policyPay: "<strong>✨ 예약금 없음:</strong> 5인 미만 예약 시 신용카드나 선결제가 필요하지 않습니다.",
+        catAll: "전체 메뉴 (27)",
+        catPackages: "스파 패키지",
+        catBody: "바디 테라피",
+        catFocus: "집중 케어 & 추가 옵션",
+        catBeauty: "페이셜 & 헤드 스파",
+        addBtn: "+ 담기",
+        cartTitle: "예약 장바구니",
+        cartEmpty: "메뉴에서 원하시는 서비스를 선택하고 인원(수량)을 설정해 주세요.",
+        itemsCount: "{n}개 선택",
+        totalGuestsLabel: "총 인원 / 세션 수:",
+        estDurationLabel: "소요 시간:",
+        totalAmountLabel: "예상 총 금액 (VND):",
+        nameLabel: "성함 *",
+        emailLabel: "이메일 주소 *",
+        phoneLabel: "연락처 / WhatsApp / 카카오톡 *",
+        dateLabel: "방문 날짜 *",
+        timeLabel: "방문 시간 (베트남 시간 GMT+7) *",
+        therapistLabel: "테라피스트 선호도",
+        therapistAny: "무관 (가장 빠른 배정)",
+        therapistFemale: "여성 테라피스트",
+        therapistMale: "남성 테라피스트",
+        specialReqLabel: "특별 요청사항 (선택)",
+        specialReqPlaceholder: "마사지 강도(약/중/강), 커플 프라이빗 룸, 민감성 피부/알레르기, 임산부 안내 등...",
+        submitBtn: "예약 확정하기 (선결제 없음)",
+        submittingBtn: "예약 저장 중...",
+        alertEmptyCart: "예약하기 전에 최소 1개 이상의 서비스를 선택해 주세요.",
+        modalTitle: "✅ 예약이 접수되었습니다!",
+        modalSubtitle: "로지 웰니스 스파를 선택해 주셔서 감사합니다.",
+        closeBtn: "닫기",
+        minsUnit: "분"
+      },
+      ja: {
+        brandTitle: "Rosie Wellness Spa",
+        brandSubtitle: "ダナン・アントゥオン4通り01番地（ミーケービーチ徒歩圏内）• 営業時間 9:00 – 2:00",
+        langLabel: "言語:",
+        policyTime: "<strong>⏰ ご来店時間 (GMT+7):</strong> ウェルカムハーブティーのため10〜15分前にお越しください。",
+        policyPrice: "<strong>💎 柔軟なメニュー変更:</strong> 1名様あたりのVND料金です。ご来店後のコース変更も可能です。",
+        policyPay: "<strong>✨ デポジット不要:</strong> 5名様未満のご予約はクレジットカードや事前決済は不要です。",
+        catAll: "全メニュー (27)",
+        catPackages: "スパパッケージ",
+        catBody: "ボディセラピー",
+        catFocus: "集中ケア＆オプション",
+        catBeauty: "フェイシャル＆ヘッドスパ",
+        addBtn: "+ 追加",
+        cartTitle: "ご予約カート",
+        cartEmpty: "メニューからご希望の施術と人数（数量）をお選びください。",
+        itemsCount: "{n}件選択中",
+        totalGuestsLabel: "合計人数 / セッション数:",
+        estDurationLabel: "施術時間:",
+        totalAmountLabel: "お見積り合計 (VND):",
+        nameLabel: "お名前 *",
+        emailLabel: "メールアドレス *",
+        phoneLabel: "電話番号 / WhatsApp / LINE *",
+        dateLabel: "ご来店日 *",
+        timeLabel: "ご来店時間 (ベトナム時間 GMT+7) *",
+        therapistLabel: "セラピストのご希望",
+        therapistAny: "指定なし（最短でご案内）",
+        therapistFemale: "女性セラピスト",
+        therapistMale: "男性セラピスト",
+        specialReqLabel: "特別なご要望（任意）",
+        specialReqPlaceholder: "施術の強さ（弱め・普通・強め）、カップル個室希望、敏感肌・アレルギー、妊娠中など...",
+        submitBtn: "予約を確定する（事前決済なし）",
+        submittingBtn: "予約を送信中...",
+        alertEmptyCart: "予約を確定する前に、少なくとも1つのサービスをカートに追加してください。",
+        modalTitle: "✅ ご予約を受け付けました！",
+        modalSubtitle: "Rosie Wellness Spaをご予約いただきありがとうございます。",
+        closeBtn: "閉じる",
+        minsUnit: "分"
+      },
+      zh: {
+        brandTitle: "Rosie Wellness Spa",
+        brandSubtitle: "岘港安上4街01号（步行即达美溪海滩）• 营业时间 09:00 – 02:00",
+        langLabel: "语言:",
+        policyTime: "<strong>⏰ 到店时间 (GMT+7):</strong> 请提前10–15分钟到店享用免费迎宾草本茶。",
+        policyPrice: "<strong>💎 灵活调整:</strong> 价格按每位嘉宾(VND)计算，到店后可根据需求调整项目。",
+        policyPay: "<strong>✨ 免押金预订:</strong> 5人以下预订无需信用卡或预付定金。",
+        catAll: "全部项目 (27)",
+        catPackages: "尊享水疗套餐",
+        catBody: "全身理疗按摩",
+        catFocus: "局部理疗与附加项",
+        catBeauty: "面部与头部水疗",
+        addBtn: "+ 添加",
+        cartTitle: "您的预订清单",
+        cartEmpty: "请从左侧菜单选择一项或多项水疗护理并设置人数。",
+        itemsCount: "已选 {n} 项",
+        totalGuestsLabel: "总人数 / 护理人次:",
+        estDurationLabel: "护理时长:",
+        totalAmountLabel: "预计总金额 (VND):",
+        nameLabel: "您的姓名 *",
+        emailLabel: "电子邮箱 *",
+        phoneLabel: "电话 / WhatsApp / 微信 *",
+        dateLabel: "预约日期 *",
+        timeLabel: "到店时间 (越南时间 GMT+7) *",
+        therapistLabel: "理疗师偏好",
+        therapistAny: "无偏好（最快安排）",
+        therapistFemale: "女性理疗师",
+        therapistMale: "男性理疗师",
+        specialReqLabel: "特别要求（选填）",
+        specialReqPlaceholder: "按摩力度（轻柔/适中/偏重）、双人私密套房、敏感肌/过敏史、孕期提示或重点放松部位...",
+        submitBtn: "确认预订（无需定金）",
+        submittingBtn: "正在提交预订...",
+        alertEmptyCart: "提交预订前，请至少选择一项水疗服务。",
+        modalTitle: "✅ 预订已收到！",
+        modalSubtitle: "感谢您选择 Rosie Wellness Spa，您的预约信息已保存。",
+        closeBtn: "关闭",
+        minsUnit: "分钟"
+      }
+    };
+
+    // =========================================================================
+    // 4. APPLICATION STATE & RENDERING
+    // =========================================================================
+    let currentLang = "en";
+    let activeCategory = "ALL";
+    const cart = {}; // { "SRV-01": 2, ... }
+
+    function formatVND(num) {
+      return num.toLocaleString("en-US") + " ₫";
+    }
+
+    function t(key) {
+      return (UI_STRINGS[currentLang] && UI_STRINGS[currentLang][key]) || UI_STRINGS.en[key] || key;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.innerHTML = t(key);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.setAttribute("placeholder", t(key));
+      });
+      renderCategoryTabs();
+      renderMenu();
+      renderCart();
+    }
+
+    function renderCategoryTabs() {
+      const tabs = [
+        { key: "ALL", label: t("catAll") },
+        { key: "catPackages", label: t("catPackages") },
+        { key: "catBody", label: t("catBody") },
+        { key: "catFocus", label: t("catFocus") },
+        { key: "catBeauty", label: t("catBeauty") }
+      ];
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = tabs.map(tab => `
+        <button type="button" class="cat-btn ${activeCategory === tab.key ? "active" : ""}" onclick="setCategory('${tab.key}')">
+          ${tab.label}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(catKey) {
+      activeCategory = catKey;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      const categories = activeCategory === "ALL"
+        ? ["catPackages", "catBody", "catFocus", "catBeauty"]
+        : [activeCategory];
+
+      container.innerHTML = categories.map(catKey => {
+        const items = SERVICES_DATA.filter(s => s.categoryKey === catKey);
+        const cardsHtml = items.map(srv => {
+          const qty = cart[srv.id] || 0;
+          const srvName = srv.name[currentLang] || srv.name.en;
+          const srvDesc = srv.desc[currentLang] || srv.desc.en;
+          return `
+            <div class="service-card ${qty > 0 ? "in-cart" : ""}">
+              <div class="service-info">
+                <div class="service-meta">
+                  <span class="service-id">${srv.id}</span>
+                  ${srv.badge ? `<span class="service-badge">${srv.badge}</span>` : ""}
+                </div>
+                <div class="service-name">${srvName}</div>
+                <div class="service-desc">${srvDesc}</div>
+                <div class="service-price-row">${formatVND(srv.price)} • ${srv.duration} ${t("minsUnit")}</div>
+              </div>
+              <div class="qty-control">
+                ${qty === 0
+                  ? `<button type="button" class="btn-add" onclick="updateQty('${srv.id}', 1)">${t("addBtn")}</button>`
+                  : `<div class="stepper">
+                      <button type="button" onclick="updateQty('${srv.id}', -1)">−</button>
+                      <span>${qty}</span>
+                      <button type="button" onclick="updateQty('${srv.id}', 1)">+</button>
+                    </div>`
+                }
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <h2 class="service-group-title">${t(catKey)}</h2>
+          <div class="service-grid">${cardsHtml}</div>
+        `;
+      }).join("");
+    }
+
+    function updateQty(serviceId, delta) {
+      const next = (cart[serviceId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[serviceId];
+      } else {
+        cart[serviceId] = next;
+      }
+      renderMenu();
+      renderCart();
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart);
+      const cartList = document.getElementById("cartList");
+      let totalGuests = 0;
+      let totalPrice = 0;
+      let maxDuration = 0;
+
+      if (entries.length === 0) {
+        cartList.innerHTML = `<div class="cart-empty">${t("cartEmpty")}</div>`;
+      } else {
+        cartList.innerHTML = entries.map(([id, qty]) => {
+          const srv = SERVICES_DATA.find(s => s.id === id);
+          const lineTotal = srv.price * qty;
+          totalGuests += qty;
+          totalPrice += lineTotal;
+          maxDuration = Math.max(maxDuration, srv.duration);
+          const srvName = srv.name[currentLang] || srv.name.en;
+          return `
+            <div class="cart-item">
+              <div>
+                <div class="cart-item-title">${srvName} × ${qty}</div>
+                <div class="cart-item-sub">${srv.id} • ${formatVND(srv.price)} × ${qty} = <strong>${formatVND(lineTotal)}</strong></div>
+              </div>
+              <div class="stepper">
+                <button type="button" onclick="updateQty('${id}', -1)">−</button>
+                <span>${qty}</span>
+                <button type="button" onclick="updateQty('${id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("cartBadge").textContent = t("itemsCount").replace("{n}", entries.length);
+      document.getElementById("mobileCount").textContent = totalGuests;
+      document.getElementById("totalGuestsDisplay").textContent = totalGuests;
+      document.getElementById("totalDurationDisplay").textContent = `${maxDuration} ${t("minsUnit")}`;
+      document.getElementById("totalPriceDisplay").textContent = formatVND(totalPrice);
+    }
+
+    // =========================================================================
+    // 5. FORM SUBMISSION TO GOOGLE SHEETS WEB APP
+    // =========================================================================
+    document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        alert(t("alertEmptyCart"));
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = t("submittingBtn");
+
+      let totalGuests = 0;
+      let totalPrice = 0;
+      let maxDuration = 0;
+      const itemsBreakdown = entries.map(([id, qty]) => {
+        const srv = SERVICES_DATA.find(s => s.id === id);
+        totalGuests += qty;
+        totalPrice += srv.price * qty;
+        maxDuration = Math.max(maxDuration, srv.duration);
+        return {
+          serviceId: srv.id,
+          serviceNameEn: srv.name.en,
+          quantity: qty,
+          unitPrice: srv.price,
+          lineTotal: srv.price * qty
+        };
+      });
+
+      const bookingId = "RWS-" + Date.now().toString().slice(-6);
+      const payload = {
+        bookingId,
+        language: currentLang,
+        guestName: document.getElementById("guestName").value.trim(),
+        email: document.getElementById("guestEmail").value.trim(),
+        phone: document.getElementById("guestPhone").value.trim(),
+        arrivalDate: document.getElementById("arrivalDate").value,
+        arrivalTime: document.getElementById("arrivalTime").value,
+        therapistPreference: document.getElementById("therapistPref").value,
+        specialRequests: document.getElementById("specialRequests").value.trim() || "None",
+        totalGuests,
+        durationMins: maxDuration,
+        totalPriceVND: totalPrice,
+        cartSummaryText: itemsBreakdown.map(i => `${i.serviceNameEn} (${i.serviceId}) x ${i.quantity}`).join(", "),
+        items: itemsBreakdown
+      };
+
+      try {
+        if (GOOGLE_SHEETS_WEB_APP_URL && !GOOGLE_SHEETS_WEB_APP_URL.includes("PASTE_YOUR")) {
+          await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.error("Submission error:", err);
+      }
+
+      const summaryText =
+        `Booking Ref: ${payload.bookingId}\n` +
+        `Guest: ${payload.guestName} (${payload.totalGuests} guests)\n` +
+        `Arrival (GMT+7): ${payload.arrivalDate} at ${payload.arrivalTime}\n` +
+        `Services:\n• ${itemsBreakdown.map(i => `${i.serviceNameEn} x ${i.quantity} (${formatVND(i.lineTotal)})`).join("\n• ")}\n` +
+        `Estimated Total: ${formatVND(payload.totalPriceVND)}\n` +
+        `Therapist: ${payload.therapistPreference}\n` +
+        `Special Requests: ${payload.specialRequests}`;
+
+      document.getElementById("modalSummaryText").textContent = summaryText;
+      document.getElementById("whatsappConfirmLink").href =
+        "https://wa.me/84826662233?text=" + encodeURIComponent("Hello Rosie Wellness Spa! I just booked online:\n\n" + summaryText);
+
+      document.getElementById("confirmModal").classList.add("open");
+      submitBtn.disabled = false;
+      submitBtn.textContent = t("submitBtn");
+    });
+
+    function closeModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+    }
+
+    document.getElementById("langSelect").addEventListener("change", function(e) {
+      currentLang = e.target.value;
+      applyTranslations();
+    });
+
+    // Set default date to today (GMT+7)
+    (function init() {
+      const now = new Date();
+      document.getElementById("arrivalDate").value = now.toISOString().split("T")[0];
+      applyTranslations();
+    })();
+  </script>
+</body>
+</html>
